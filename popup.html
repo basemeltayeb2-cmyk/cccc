@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Plugly</title>
+<link rel="stylesheet" href="css/popup.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Main view -->
+    <div id="main-view" class="view">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo"></div>
+          <div class="brand-text">
+            <h1 data-i18n="appName">Plugly</h1>
+            <span id="count-label">—</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="theme-toggle" class="icon-btn" data-i18n-title="themeTitle" title="Toggle theme">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path></svg>
+          </button>
+          <button id="enable-all" class="icon-btn" data-i18n-title="enableAllTitle" title="Enable all">
+            <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
+          </button>
+          <button id="disable-all" class="icon-btn" data-i18n-title="disableAllTitle" title="Disable all">
+            <svg viewBox="0 0 24 24"><path d="M12 3v7"></path><path d="M6.3 6.3a9 9 0 1 0 11.4 0"></path></svg>
+          </button>
+          <button id="select-mode-btn" class="icon-btn" data-i18n-title="selectModeTitle" title="Select multiple">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 12l3 3 5-6"></path></svg>
+          </button>
+          <button id="speed-mode-btn" class="icon-btn" data-i18n-title="speedModeTitle" title="Speed Mode">
+            <svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 11-14h-7z"></path></svg>
+            <span id="speed-mode-lock" class="lock-dot hidden">🔒</span>
+          </button>
+          <button id="open-notifications" class="icon-btn" data-i18n-title="notificationsTitle" title="Notifications">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+            <span id="notif-badge" class="notif-badge hidden">0</span>
+          </button>
+          <button id="open-recommendations" class="icon-btn" data-i18n-title="recommendationsTitle" title="Recommendations">
+            <svg viewBox="0 0 24 24"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2.3h6c0-1.1.4-1.8 1-2.3A7 7 0 0 0 12 2z"></path></svg>
+            <span id="reco-badge" class="notif-badge hidden">0</span>
+          </button>
+          <button id="open-analytics" class="icon-btn" data-i18n-title="analyticsTitle" title="Analytics">
+            <svg viewBox="0 0 24 24"><path d="M3 3v18h18"></path><rect x="7" y="12" width="3" height="6"></rect><rect x="12" y="8" width="3" height="10"></rect><rect x="17" y="5" width="3" height="13"></rect></svg>
+          </button>
+          <button id="open-settings" class="icon-btn" data-i18n-title="settingsTitle" title="Settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.36.5.6.9.6H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="search-wrap">
+        <input id="search" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Search extensions...">
+        <span class="search-icon">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+    </span>
+      </div>
+
+      <div class="groups-bar" id="groups-bar">
+        <button class="group-chip active" data-group="all" data-i18n="groupAll">All</button>
+        <button class="group-chip" data-group="enabled" data-i18n="groupEnabled">Enabled</button>
+        <button class="group-chip" data-group="disabled" data-i18n="groupDisabled">Disabled</button>
+      </div>
+
+      <main id="list" class="list"></main>
+
+      <div id="batch-bar" class="batch-bar hidden">
+        <span id="batch-count"></span>
+        <div class="batch-actions">
+          <button id="batch-enable" class="mini-btn" data-i18n="batchEnableBtn" title="Enable selected">Enable</button>
+          <button id="batch-disable" class="mini-btn" data-i18n="batchDisableBtn" title="Disable selected">Disable</button>
+          <select id="batch-group-select" class="settings-select mini-select"></select>
+          <button id="batch-assign-group" class="mini-btn" data-i18n="batchAssignGroupBtn" title="Assign to group">Group</button>
+          <select id="batch-tag-select" class="settings-select mini-select"></select>
+          <button id="batch-assign-tag" class="mini-btn" data-i18n="batchAssignTagBtn" title="Add tag">Tag</button>
+          <button id="batch-uninstall" class="mini-btn delete-btn" data-i18n="batchUninstallBtn" title="Uninstall selected">Uninstall</button>
+          <button id="batch-clear" class="mini-btn" data-i18n="batchClearBtn" title="Clear selection">Cancel</button>
+        </div>
+      </div>
+
+      <div id="pro-banner" class="pro-banner hidden">
+        <div class="pro-banner-text">
+          <strong data-i18n="proPriceLabel">Plugly Pro — $4.99/month</strong>
+          <span data-i18n="proBannerDesc">Unlimited profiles, all languages, startup automation</span>
+        </div>
+        <button id="pro-banner-btn" class="pro-btn" data-i18n="upgradeButton">Upgrade</button>
+      </div>
+
+      <div id="toast" class="toast hidden">
+        <span id="toast-msg"></span>
+        <button id="toast-undo" class="mini-btn hidden" data-i18n="undoBtn">Undo</button>
+      </div>
+
+      <footer class="footer">
+        <button id="save-profile" class="link-btn" data-i18n="saveProfile">Save current state as profile</button>
+      </footer>
+    </div>
+
+    <!-- PIN lock view -->
+    <div id="pin-view" class="view hidden">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo small"></div>
+          <div class="brand-text">
+            <h1 data-i18n="pinLockTitle">Enter PIN</h1>
+          </div>
+        </div>
+        <button id="pin-cancel" class="icon-btn" data-i18n-title="closeSettings" title="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+      </header>
+      <div class="pin-body">
+        <p class="settings-hint" data-i18n="pinLockSubtitle">This section is protected. Enter your PIN to continue.</p>
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="6" class="settings-input pin-input" data-i18n-placeholder="pinPlaceholder" placeholder="••••">
+        <button id="pin-submit" class="pro-btn pin-submit-btn" data-i18n="pinUnlockBtn">Unlock</button>
+        <p id="pin-error" class="pin-error hidden" data-i18n="pinIncorrect">Incorrect PIN. Try again.</p>
+      </div>
+    </div>
+
+    <!-- Analytics view -->
+    <div id="analytics-view" class="view hidden">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo small"></div>
+          <div class="brand-text">
+            <h1 data-i18n="analyticsHeading">Analytics</h1>
+          </div>
+        </div>
+        <button id="close-analytics" class="icon-btn" data-i18n-title="closeSettings" title="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+      </header>
+
+      <div class="settings-body">
+
+        <section class="analytics-summary-row">
+          <div class="analytics-summary-card">
+            <span class="analytics-summary-value" id="stat-24h">0</span>
+            <span class="analytics-summary-label" data-i18n="statLast24h">Today</span>
+          </div>
+          <div class="analytics-summary-card">
+            <span class="analytics-summary-value" id="stat-7d">0</span>
+            <span class="analytics-summary-label" data-i18n="statLast7d">This week</span>
+          </div>
+          <div class="analytics-summary-card">
+            <span class="analytics-summary-value" id="stat-30d">0</span>
+            <span class="analytics-summary-label" data-i18n="statLast30d">This month</span>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <label class="settings-label" data-i18n="usageChartLabel">Activity — last 14 days</label>
+          <div id="usage-chart" class="usage-chart"></div>
+        </section>
+
+        <section class="settings-section">
+          <label class="settings-label" data-i18n="mostUsedLabel">Most used extensions</label>
+          <div id="most-used-list" class="usage-rank-list"></div>
+        </section>
+
+        <section class="settings-section">
+          <label class="settings-label" data-i18n="leastUsedLabel">Least used extensions</label>
+          <div id="least-used-list" class="usage-rank-list"></div>
+        </section>
+
+        <section class="settings-section">
+          <p class="settings-hint" data-i18n="analyticsHint">Based on how often you turn extensions on — from the popup, profiles, automation, or shortcuts.</p>
+          <button id="open-timeline" class="mini-btn" data-i18n="viewTimelineBtn">View activity timeline</button>
+          <button id="clear-analytics" class="danger-btn" data-i18n="clearAnalyticsBtn">Clear analytics history</button>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Notifications view -->
+    <div id="notifications-view" class="view hidden">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo small"></div>
+          <div class="brand-text">
+            <h1 data-i18n="notificationsHeading">Notifications</h1>
+          </div>
+        </div>
+        <button id="close-notifications" class="icon-btn" data-i18n-title="closeSettings" title="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+      </header>
+
+      <div class="settings-body">
+        <section class="settings-section">
+          <div id="notifications-list" class="notifications-list"></div>
+        </section>
+        <section class="settings-section">
+          <button id="clear-notifications" class="danger-btn" data-i18n="clearNotificationsBtn">Clear notifications</button>
+        </section>
+      </div>
+    </div>
+
+    <!-- Smart Recommendations view -->
+    <div id="recommendations-view" class="view hidden">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo small"></div>
+          <div class="brand-text">
+            <h1 data-i18n="recommendationsHeading">Recommendations</h1>
+          </div>
+        </div>
+        <button id="close-recommendations" class="icon-btn" data-i18n-title="closeSettings" title="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+      </header>
+
+      <div class="settings-body">
+        <section class="settings-section">
+          <p class="settings-hint" data-i18n="recommendationsHint">Based on how you use your extensions — computed on this device only.</p>
+          <div id="recommendations-list" class="notifications-list"></div>
+        </section>
+        <section class="settings-section">
+          <button id="clear-recommendations" class="danger-btn" data-i18n="clearRecommendationsBtn">Dismiss all</button>
+        </section>
+      </div>
+    </div>
+
+    <!-- Activity Timeline view -->
+    <div id="timeline-view" class="view hidden">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo small"></div>
+          <div class="brand-text">
+            <h1 data-i18n="timelineHeading">Activity Timeline</h1>
+          </div>
+        </div>
+        <button id="close-timeline" class="icon-btn" data-i18n-title="closeSettings" title="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+      </header>
+
+      <div class="settings-body">
+        <section class="settings-section">
+          <div id="timeline-list" class="notifications-list"></div>
+        </section>
+        <section class="settings-section">
+          <button id="clear-timeline" class="danger-btn" data-i18n="clearTimelineBtn">Clear timeline</button>
+        </section>
+      </div>
+    </div>
+
+    <!-- Extension Bundle Library view -->
+    <div id="bundle-view" class="view hidden">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo small"></div>
+          <div class="brand-text">
+            <h1 data-i18n="bundlesHeading">Bundle Library</h1>
+          </div>
+        </div>
+        <button id="close-bundles" class="icon-btn" data-i18n-title="closeSettings" title="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+      </header>
+
+      <div class="settings-body">
+        <section class="settings-section">
+          <p class="settings-hint" data-i18n="bundleLibraryHint">Package your profiles, automation, and settings into a bundle you can save, version, and restore.</p>
+          <div class="inline-actions">
+            <button id="create-bundle-btn" class="mini-btn" data-i18n="createBundleBtn">Create bundle from current state</button>
+            <button id="import-bundle-btn" class="mini-btn" data-i18n="bundleImportBtn">Import bundle</button>
+            <input type="file" id="import-bundle-file-input" accept="application/json" class="hidden-input">
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <input type="text" id="bundle-search" class="settings-input" data-i18n-placeholder="bundleSearchPlaceholder" placeholder="Search bundles...">
+        </section>
+
+        <section class="settings-section">
+          <div id="bundle-list" class="profiles-list bundle-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bundle Import Preview view -->
+    <div id="bundle-import-preview-view" class="view hidden">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo small"></div>
+          <div class="brand-text">
+            <h1 data-i18n="bundleImportPreviewTitle">Ready to import</h1>
+          </div>
+        </div>
+        <button id="close-bundle-import-preview" class="icon-btn" data-i18n-title="closeSettings" title="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+      </header>
+
+      <div class="settings-body">
+        <section class="settings-section">
+          <div id="bundle-import-summary" class="bundle-import-summary"></div>
+        </section>
+
+        <section class="settings-section">
+          <label class="settings-label" data-i18n="bundleImportReplaceOption">Replace existing data</label>
+          <div class="segmented" id="bundle-import-mode-segmented">
+            <button data-value="merge" class="seg-btn active" data-i18n="bundleImportMergeOption">Merge with current data</button>
+            <button data-value="replace" class="seg-btn" data-i18n="bundleImportReplaceOption">Replace existing data</button>
+          </div>
+        </section>
+
+        <section class="settings-section row">
+          <button id="bundle-import-cancel-btn" class="mini-btn" data-i18n="bundleImportCancelBtn">Cancel</button>
+          <button id="bundle-import-apply-btn" class="pro-btn" data-i18n="bundleImportApplyBtn">Apply</button>
+        </section>
+      </div>
+    </div>
+
+    <!-- Settings view -->
+    <div id="settings-view" class="view hidden">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo small"></div>
+          <div class="brand-text">
+            <h1 data-i18n="settingsHeading">Settings</h1>
+          </div>
+        </div>
+        <button id="close-settings" class="icon-btn" data-i18n-title="closeSettings" title="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
+        </button>
+      </header>
+
+      <div class="settings-body">
+
+        <section id="pro-status-card" class="pro-status-card">
+          <div class="pro-status-text">
+            <strong id="pro-status-title" data-i18n="proPriceLabel">Plugly Pro — $4.99/month</strong>
+            <span id="pro-status-desc" data-i18n="proStatusFree">Free plan — unlock more below</span>
+          </div>
+          <button id="upgrade-btn" class="pro-btn" data-i18n="upgradeButton">Upgrade</button>
+        </section>
+
+        <section class="settings-section">
+          <label class="settings-label" data-i18n="languageLabel">Language</label>
+          <select id="language-select" class="settings-select"></select>
+        </section>
+
+        <section class="settings-section">
+          <label class="settings-label" data-i18n="themeLabel">Appearance</label>
+          <div class="segmented" id="theme-segmented">
+            <button data-value="light" class="seg-btn active" data-i18n="themeLight">Light</button>
+            <button data-value="dark" class="seg-btn" data-i18n="themeDark">Dark</button>
+          </div>
+        </section>
+
+        <section class="settings-section row">
+          <label class="settings-label" data-i18n="showDescLabel">Show extension descriptions</label>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-desc" checked>
+            <span class="slider"></span>
+          </label>
+        </section>
+
+        <section class="settings-section row">
+          <label class="settings-label" data-i18n="confirmDisableLabel">Confirm before disabling all</label>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-confirm" checked>
+            <span class="slider"></span>
+          </label>
+        </section>
+
+        <section class="settings-section row premium-row" id="startup-profile-row">
+          <label class="settings-label">
+            <span data-i18n="startupProfileLabel">Auto-apply profile on browser startup</span>
+            <span class="pro-tag">PRO</span>
+          </label>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-startup-profile">
+            <span class="slider"></span>
+          </label>
+        </section>
+
+        <section class="settings-section">
+          <label class="settings-label" data-i18n="profilesLabel">Saved profiles</label>
+          <div id="profiles-list" class="profiles-list"></div>
+        </section>
+
+        <section class="settings-section" id="groups-manage-section">
+          <label class="settings-label" data-i18n="groupsLabel">Groups</label>
+          <p class="settings-hint" data-i18n="groupsHint">Sort extensions into one group each — pick from the folder icon on any extension card.</p>
+          <div id="groups-list" class="profiles-list"></div>
+          <div class="automation-add-row">
+            <input type="text" id="group-name-input" data-i18n-placeholder="groupNamePlaceholder" placeholder="e.g. Work" class="settings-input">
+            <button id="group-add-btn" class="mini-btn" data-i18n="addBtn">Add</button>
+          </div>
+        </section>
+
+        <section class="settings-section" id="tags-manage-section">
+          <label class="settings-label" data-i18n="tagsLabel">Tags</label>
+          <p class="settings-hint" data-i18n="tagsHint">Tag extensions with as many labels as you like from the folder icon on any extension card.</p>
+          <div id="tags-list" class="profiles-list"></div>
+          <div class="automation-add-row">
+            <input type="text" id="tag-name-input" data-i18n-placeholder="tagNamePlaceholder" placeholder="e.g. Research" class="settings-input">
+            <button id="tag-add-btn" class="mini-btn" data-i18n="addBtn">Add</button>
+          </div>
+        </section>
+
+        <section class="settings-section row premium-row">
+          <label class="settings-label">
+            <span data-i18n="exportImportLabel">Export / Import profiles</span>
+            <span class="pro-tag">PRO</span>
+          </label>
+          <div class="inline-actions">
+            <button id="export-profiles" class="mini-btn" data-i18n="exportBtn">Export</button>
+            <button id="import-profiles" class="mini-btn" data-i18n="importBtn">Import</button>
+            <input type="file" id="import-file-input" accept="application/json" class="hidden-input">
+          </div>
+        </section>
+
+        <section class="settings-section row premium-row" id="bundle-library-row">
+          <label class="settings-label">
+            <span data-i18n="bundleLibraryLabel">Extension Bundle</span>
+            <span class="pro-tag">PRO</span>
+          </label>
+          <div class="inline-actions">
+            <button id="open-bundle-library" class="mini-btn" data-i18n="openBundleLibraryBtn">Open Bundle Library</button>
+          </div>
+        </section>
+
+        <section class="settings-section row premium-row" id="automation-toggle-row">
+          <label class="settings-label">
+            <span data-i18n="automationEnableLabel">Smart Website Automation</span>
+            <span class="pro-tag">PRO</span>
+          </label>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-automation">
+            <span class="slider"></span>
+          </label>
+        </section>
+
+        <section class="settings-section" id="automation-rules-section">
+          <label class="settings-label" data-i18n="automationRulesLabel">Website rules</label>
+          <p class="settings-hint" data-i18n="automationRulesHint">When you visit a matching site, the linked profile is applied automatically. Rules are checked top to bottom — the first match wins.</p>
+          <div id="automation-rules-list" class="profiles-list"></div>
+          <div class="automation-add-row">
+            <input type="text" id="automation-pattern-input" data-i18n-placeholder="automationPatternPlaceholder" placeholder="e.g. github.com or *.google.com" class="settings-input">
+            <select id="automation-profile-select" class="settings-select"></select>
+            <button id="automation-add-rule" class="mini-btn" data-i18n="automationAddBtn">Add rule</button>
+          </div>
+        </section>
+
+        <section class="settings-section row premium-row" id="scheduler-toggle-row">
+          <label class="settings-label">
+            <span data-i18n="schedulerEnableLabel">Scheduler</span>
+            <span class="pro-tag">PRO</span>
+          </label>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-scheduler">
+            <span class="slider"></span>
+          </label>
+        </section>
+
+        <section class="settings-section" id="scheduler-section">
+          <label class="settings-label" data-i18n="schedulerSectionLabel">Scheduled profile switches</label>
+          <p class="settings-hint" data-i18n="schedulerSectionHint">At the chosen time, on the chosen days, Plugly applies the linked profile automatically.</p>
+          <div id="scheduler-list" class="profiles-list"></div>
+          <div class="scheduler-add-form">
+            <div class="scheduler-add-row">
+              <input type="time" id="schedule-time-input" class="settings-input">
+              <select id="schedule-profile-select" class="settings-select"></select>
+            </div>
+            <div class="day-picker" id="schedule-day-picker">
+              <button type="button" class="day-chip" data-day="0" data-i18n="day0">Sun</button>
+              <button type="button" class="day-chip" data-day="1" data-i18n="day1">Mon</button>
+              <button type="button" class="day-chip" data-day="2" data-i18n="day2">Tue</button>
+              <button type="button" class="day-chip" data-day="3" data-i18n="day3">Wed</button>
+              <button type="button" class="day-chip" data-day="4" data-i18n="day4">Thu</button>
+              <button type="button" class="day-chip" data-day="5" data-i18n="day5">Fri</button>
+              <button type="button" class="day-chip" data-day="6" data-i18n="day6">Sat</button>
+            </div>
+            <button id="schedule-add-btn" class="mini-btn" data-i18n="schedulerAddBtn">Add schedule</button>
+          </div>
+        </section>
+
+        <section class="settings-section row premium-row" id="auto-sleep-toggle-row">
+          <label class="settings-label">
+            <span data-i18n="autoSleepEnableLabel">Auto Sleep</span>
+            <span class="pro-tag">PRO</span>
+          </label>
+          <label class="switch small">
+            <input type="checkbox" id="toggle-auto-sleep">
+            <span class="slider"></span>
+          </label>
+        </section>
+
+        <section class="settings-section" id="auto-sleep-options-section">
+          <label class="settings-label" data-i18n="autoSleepDaysLabel">Sleep extensions unused for</label>
+          <select id="auto-sleep-days-select" class="settings-select"></select>
+          <p class="settings-hint" data-i18n="autoSleepHint">Extensions you haven't switched on in this many days get disabled automatically. Star an extension to keep it exempt.</p>
+          <button id="auto-sleep-check-now" class="mini-btn" data-i18n="autoSleepCheckNowBtn">Check now</button>
+        </section>
+
+        <section class="settings-section">
+          <label class="settings-label" data-i18n="shortcutsLabel">Keyboard shortcuts</label>
+          <div class="shortcuts-list">
+            <div class="shortcut-row"><span data-i18n="shortcutEnableAll">Enable all</span><kbd>Ctrl+Shift+E</kbd></div>
+            <div class="shortcut-row"><span data-i18n="shortcutDisableAll">Disable all</span><kbd>Ctrl+Shift+D</kbd></div>
+            <div class="shortcut-row"><span data-i18n="shortcutSpeedMode">Speed Mode</span><kbd>Ctrl+Shift+S</kbd><span class="pro-tag">PRO</span></div>
+            <div class="shortcut-row"><span data-i18n="shortcutApplyProfile">Apply last profile</span><kbd>Ctrl+Shift+P</kbd><span class="pro-tag">PRO</span></div>
+          </div>
+          <button id="open-shortcuts-page" class="mini-btn" data-i18n="editShortcutsBtn">Edit shortcuts</button>
+        </section>
+
+        <section class="settings-section row premium-row" id="pin-toggle-row">
+          <label class="settings-label">
+            <span data-i18n="pinProtectionLabel">PIN protection</span>
+            <span class="pro-tag">PRO</span>
+          </label>
+          <div class="inline-actions">
+            <button id="change-pin-btn" class="mini-btn hidden" data-i18n="changePinBtn">Change PIN</button>
+            <label class="switch small">
+              <input type="checkbox" id="toggle-pin">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <button id="reset-settings" class="danger-btn" data-i18n="resetAll">Reset all settings</button>
+        </section>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Command Palette: floats above every view, independent of the
+       main-view/settings-view/etc. stack above. -->
+  <div id="command-palette" class="command-palette hidden">
+    <div id="command-palette-backdrop" class="command-palette-backdrop"></div>
+    <div class="command-palette-box" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="command-palette-input-wrap">
+        <span class="search-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
+        <input id="command-palette-input" type="text" data-i18n-placeholder="paletteSearchPlaceholder" placeholder="Type a command...">
+        <button type="button" id="command-palette-sound-toggle" class="command-palette-sound-btn" data-i18n-title="paletteSoundToggleTitle" title="Sound effects">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 9v6h4l5 4V5L8 9H4z"></path>
+            <path class="sound-wave" d="M16.5 8.5a5 5 0 0 1 0 7"></path>
+            <path class="mute-line" d="M2 2l20 20"></path>
+          </svg>
+        </button>
+        <kbd class="command-palette-esc">Esc</kbd>
+      </div>
+      <div id="command-palette-list" class="command-palette-list" role="listbox"></div>
+      <div id="command-palette-empty" class="command-palette-empty hidden" data-i18n="paletteNoResults">No matching commands</div>
+      <div class="command-palette-hint" data-i18n="paletteHint">Use ↑ ↓ to navigate, Enter to run, Esc to close</div>
+    </div>
+  </div>
+
+  <template id="command-palette-item-template">
+    <button type="button" class="command-palette-item" role="option">
+      <kbd class="command-palette-item-key hidden"></kbd>
+      <span class="command-palette-item-title"></span>
+      <span class="command-palette-item-category"></span>
+    </button>
+  </template>
+
+  <template id="item-template">
+    <div class="item">
+      <input type="checkbox" class="item-select-checkbox">
+      <img class="item-icon" src="" alt="">
+      <div class="item-info">
+        <div class="item-name"></div>
+        <div class="item-badges"></div>
+        <div class="item-desc"></div>
+      </div>
+      <button class="star-btn" data-i18n-title="essentialTitle" title="Mark as essential">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"></polygon></svg>
+      </button>
+      <button class="group-btn" data-i18n-title="assignTitle" title="Group / tags">
+        <svg viewBox="0 0 24 24"><path d="M20 7h-8l-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path></svg>
+      </button>
+      <label class="switch">
+        <input type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </template>
+
+  <template id="assign-popover-template">
+    <div class="assign-popover">
+      <div class="assign-row">
+        <label class="settings-label" data-i18n="assignGroupLabel">Group</label>
+        <select class="assign-group-select settings-select"></select>
+      </div>
+      <div class="assign-row">
+        <label class="settings-label" data-i18n="assignTagsLabel">Tags</label>
+        <div class="assign-tags-list"></div>
+      </div>
+      <p class="assign-empty-hint hidden" data-i18n="assignEmptyHint">Add groups or tags first from Settings.</p>
+    </div>
+  </template>
+
+  <template id="profile-template">
+    <div class="profile-row">
+      <div class="profile-reorder">
+        <button class="reorder-btn up-btn" title="Move up">▲</button>
+        <button class="reorder-btn down-btn" title="Move down">▼</button>
+      </div>
+      <span class="profile-name"></span>
+      <div class="profile-actions">
+        <button class="mini-btn apply-btn" data-i18n="applyProfile">Apply</button>
+        <button class="mini-btn rename-btn" data-i18n="renameProfile">Rename</button>
+        <button class="mini-btn duplicate-btn" data-i18n="duplicateProfile">Duplicate</button>
+        <button class="mini-btn delete-btn" data-i18n="deleteProfile">Delete</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="automation-rule-template">
+    <div class="profile-row automation-rule-row">
+      <div class="profile-reorder">
+        <button class="reorder-btn up-btn" title="Move up">▲</button>
+        <button class="reorder-btn down-btn" title="Move down">▼</button>
+      </div>
+      <div class="automation-rule-info">
+        <span class="rule-pattern"></span>
+        <span class="rule-arrow">→</span>
+        <span class="rule-profile"></span>
+      </div>
+      <label class="switch small">
+        <input type="checkbox" class="rule-enabled-toggle">
+        <span class="slider"></span>
+      </label>
+      <button class="mini-btn delete-btn" data-i18n="deleteProfile">Delete</button>
+    </div>
+  </template>
+
+  <template id="group-row-template">
+    <div class="profile-row">
+      <span class="profile-name group-row-name"></span>
+      <div class="profile-actions">
+        <button class="mini-btn rename-btn" data-i18n="renameProfile">Rename</button>
+        <button class="mini-btn delete-btn" data-i18n="deleteProfile">Delete</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="tag-row-template">
+    <div class="profile-row">
+      <span class="profile-name tag-row-name"></span>
+      <div class="profile-actions">
+        <button class="mini-btn rename-btn" data-i18n="renameProfile">Rename</button>
+        <button class="mini-btn delete-btn" data-i18n="deleteProfile">Delete</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="schedule-row-template">
+    <div class="profile-row schedule-row">
+      <div class="schedule-row-info">
+        <span class="schedule-row-time"></span>
+        <span class="schedule-row-days"></span>
+        <span class="rule-arrow">→</span>
+        <span class="schedule-row-profile"></span>
+      </div>
+      <label class="switch small">
+        <input type="checkbox" class="schedule-enabled-toggle">
+        <span class="slider"></span>
+      </label>
+      <button class="mini-btn delete-btn" data-i18n="deleteProfile">Delete</button>
+    </div>
+  </template>
+
+  <template id="bundle-card-template">
+    <div class="bundle-card">
+      <div class="bundle-card-top">
+        <span class="bundle-card-name"></span>
+        <span class="bundle-card-version-count"></span>
+      </div>
+      <div class="bundle-card-meta">
+        <span class="bundle-card-date"></span>
+      </div>
+      <div class="bundle-card-actions">
+        <button class="mini-btn bundle-open-btn" data-i18n="bundleOpenBtn">Open</button>
+        <button class="mini-btn bundle-restore-btn" data-i18n="bundleRestoreBtn">Restore</button>
+        <button class="mini-btn bundle-export-btn" data-i18n="bundleExportBtn">Export</button>
+        <button class="mini-btn bundle-duplicate-btn" data-i18n="bundleDuplicateBtn">Duplicate</button>
+        <button class="mini-btn bundle-rename-btn" data-i18n="bundleRenameBtn">Rename</button>
+        <button class="mini-btn delete-btn bundle-delete-btn" data-i18n="bundleDeleteBtn">Delete</button>
+      </div>
+      <div class="bundle-versions hidden">
+        <label class="settings-label" data-i18n="bundleVersionsLabel">Versions</label>
+        <div class="bundle-versions-list"></div>
+        <button class="mini-btn bundle-new-version-btn" data-i18n="bundleNewVersionBtn">Save new version</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="bundle-version-row-template">
+    <div class="profile-row bundle-version-row">
+      <span class="profile-name bundle-version-name"></span>
+      <div class="profile-actions">
+        <button class="mini-btn bundle-version-restore-btn" data-i18n="bundleRestoreBtn">Restore</button>
+        <button class="mini-btn bundle-version-rename-btn" data-i18n="bundleRenameBtn">Rename</button>
+        <button class="mini-btn delete-btn bundle-version-delete-btn" data-i18n="bundleDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </template>
+
+  <template id="recommendation-card-template">
+    <div class="notification-row recommendation-row">
+      <div class="notification-icon"></div>
+      <div class="notification-body">
+        <span class="notification-msg reco-title"></span>
+        <span class="notification-time reco-desc"></span>
+        <div class="profile-actions reco-actions"></div>
+      </div>
+    </div>
+  </template>
+
+  <template id="notification-row-template">
+    <div class="notification-row">
+      <div class="notification-icon"></div>
+      <div class="notification-body">
+        <span class="notification-msg"></span>
+        <span class="notification-time"></span>
+      </div>
+    </div>
+  </template>
+
+  <template id="timeline-row-template">
+    <div class="notification-row">
+      <div class="notification-icon"></div>
+      <div class="notification-body">
+        <span class="notification-msg"></span>
+        <span class="notification-time"></span>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/commands.js"></script>
+  <script src="js/popup.js"></script>
+</body>
+</html>
